@@ -1,0 +1,276 @@
+
+/* =================================
+   1. CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080f1e;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+
+/* =================================
+   2. CONTAINER PRINCIPAL
+================================= */
+
+.app-container {
+    width: 100%;
+    max-width: 380px;
+
+    background-color: #111f35;
+
+    padding: 25px;
+
+    border: 1px solid #263d5c;
+    border-radius: 16px;
+}
+
+
+/* =================================
+   3. TÍTULO
+================================= */
+
+.calculator-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.calculator-header h1 {
+    font-size: 25px;
+
+    background: linear-gradient(
+        90deg,
+        #38bdf8,
+        #818cf8
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+/* =================================
+   4. VISOR
+================================= */
+
+.display {
+    background-color: #070e1c;
+
+    min-height: 130px;
+
+    border-radius: 13px;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    margin-bottom: 20px;
+
+    overflow: hidden;
+}
+
+#previous-value {
+    color: #94a3b8;
+    font-size: 16px;
+    min-height: 20px;
+}
+
+#current-value {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =================================
+   5. BOTÕES
+================================= */
+
+.buttons {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+}
+
+.buttons button {
+    height: 58px;
+
+    border: none;
+    border-radius: 11px;
+
+    background-color: #1e3351;
+    color: white;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.buttons button:hover {
+    background-color: #2d4b70;
+    transform: translateY(-2px);
+}
+
+.buttons button:active {
+    transform: scale(0.95);
+}
+
+
+/* =================================
+   6. BOTÕES DE OPERAÇÃO
+================================= */
+
+.buttons button[data-operation],
+.buttons button[data-action="calculate"] {
+    background-color: #2563a6;
+}
+
+.buttons button[data-operation]:hover,
+.buttons button[data-action="calculate"]:hover {
+    background-color: #3183ce;
+}
+
+.buttons button[data-action="clear"],
+.buttons button[data-action="delete"] {
+    background-color: #334b6b;
+}
+
+
+/* =================================
+   7. HISTÓRICO
+================================= */
+
+.history {
+    background-color: #0c1729;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    margin-top: 25px;
+}
+
+.history-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.history h2 {
+    font-size: 18px;
+    color: #38bdf8;
+}
+
+
+/* =================================
+   8. BOTÃO LIMPAR HISTÓRICO
+================================= */
+
+#clear-history {
+    background-color: #1e3351;
+
+    color: #38bdf8;
+
+    border: none;
+    border-radius: 7px;
+
+    padding: 8px 10px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#clear-history:hover {
+    background-color: #2d4b70;
+}
+
+
+/* =================================
+   9. LISTA DE OPERAÇÕES
+================================= */
+
+#history-list {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+#history-list li {
+    background-color: #1e293b;
+
+    padding: 12px 10px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    color: #e2e8f0;
+
+    overflow-wrap: anywhere;
+}
+
+#empty-history {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =================================
+   10. RESPONSIVIDADE
+================================= */
+
+@media (max-width: 400px) {
+
+    .app-container {
+        padding: 18px;
+    }
+
+    .buttons button {
+        height: 53px;
+        font-size: 17px;
+    }
+
+    .history-header {
+        flex-wrap: wrap;
+    }
+
+}
